@@ -1,0 +1,160 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_STUDENTS 100
+
+struct Student {
+    int roll_no;
+    char name[50];
+    int age;
+    char grade[5];
+};
+
+struct Student students[MAX_STUDENTS];
+int student_count = 0;
+
+void add_student() {
+    if (student_count >= MAX_STUDENTS) {
+        printf("Student limit reached!\n");
+        return;
+    }
+
+    struct Student s;
+
+    printf("Enter Roll No: ");
+    scanf("%d", &s.roll_no);
+
+    // Check for duplicate roll number
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == s.roll_no) {
+            printf("Student with this Roll No already exists!\n");
+            return;
+        }
+    }
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", s.name);  // Read name with spaces
+
+    printf("Enter Age: ");
+    scanf("%d", &s.age);
+
+    printf("Enter Grade: ");
+    scanf("%s", s.grade);
+
+    students[student_count++] = s;
+
+    printf("Student added successfully.\n");
+}
+
+void view_students() {
+    if (student_count == 0) {
+        printf("No students to display.\n");
+        return;
+    }
+
+    printf("\n%-10s %-30s %-10s %-10s\n", "Roll No", "Name", "Age", "Grade");
+    printf("-------------------------------------------------------------\n");
+
+    for (int i = 0; i < student_count; i++) {
+        printf("%-10d %-30s %-10d %-10s\n",
+               students[i].roll_no,
+               students[i].name,
+               students[i].age,
+               students[i].grade);
+    }
+}
+
+void search_student() {
+    int roll, found = 0;
+    printf("Enter Roll No to search: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == roll) {
+            printf("Student Found:\n");
+            printf("Roll No: %d\n", students[i].roll_no);
+            printf("Name   : %s\n", students[i].name);
+            printf("Age    : %d\n", students[i].age);
+            printf("Grade  : %s\n", students[i].grade);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Student with Roll No %d not found.\n", roll);
+}
+
+void delete_student() {
+    int roll, found = 0;
+    printf("Enter Roll No to delete: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == roll) {
+            // Shift remaining students left
+            for (int j = i; j < student_count - 1; j++) {
+                students[j] = students[j + 1];
+            }
+            student_count--;
+            found = 1;
+            printf("Student deleted successfully.\n");
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Student with Roll No %d not found.\n", roll);
+}
+
+void update_student() {
+    int roll, found = 0;
+    printf("Enter Roll No to update: ");
+    scanf("%d", &roll);
+
+    for (int i = 0; i < student_count; i++) {
+        if (students[i].roll_no == roll) {
+            printf("Enter new Name: ");
+            scanf(" %[^\n]", students[i].name);
+            printf("Enter new Age: ");
+            scanf("%d", &students[i].age);
+            printf("Enter new Grade: ");
+            scanf("%s", students[i].grade);
+            printf("Student updated successfully.\n");
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Student with Roll No %d not found.\n", roll);
+}
+
+int main() {
+    int choice;
+
+    do {
+        printf("\n--- School Management System (No File) ---\n");
+        printf("1. Add Student\n");
+        printf("2. View All Students\n");
+        printf("3. Search Student\n");
+        printf("4. Delete Student\n");
+        printf("5. Update Student\n");
+        printf("0. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1: add_student(); break;
+            case 2: view_students(); break;
+            case 3: search_student(); break;
+            case 4: delete_student(); break;
+            case 5: update_student(); break;
+            case 0: printf("Exiting...\n"); break;
+            default: printf("Invalid choice! Please try again.\n");
+        }
+
+    } while(choice != 0);
+
+    return 0;
+}
